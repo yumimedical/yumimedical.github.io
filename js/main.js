@@ -84,6 +84,18 @@
     targets.forEach((el) => el.classList.add('is-visible'));
   }
 
+  /* ---- Instagram 最新投稿（Behold のフィードIDが設定されている場合のみ） ---- */
+  const ig = document.getElementById('instagram-feed');
+  if (ig && ig.dataset.feedId) {
+    const w = document.createElement('behold-widget');
+    w.setAttribute('feed-id', ig.dataset.feedId);
+    ig.append(w);
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://w.behold.so/widget.js';
+    document.head.append(s);
+  }
+
   /* ---- 著作権表記の年 ---- */
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
