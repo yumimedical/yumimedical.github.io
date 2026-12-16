@@ -200,14 +200,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
 .hero-line { animation: hero-rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
-.hero-line:nth-child(1) { animation-delay: 2.4s; }
-.hero-line:nth-child(2) { animation-delay: 2.9s; }
-.hero-line:nth-child(3) { animation-delay: 3.4s; }
-.hero-line:nth-child(4) { animation-delay: 3.9s; }
-.hero-badges, .hero-lead, .hero-actions, .hero-note, .hero-visual, .hero::after {
-  animation: hero-fade 1s ease 4.4s both;
+/* 1行目：タイピング風に1文字ずつ表示（17文字 × 0.08秒）＋点滅するカーソル */
+@keyframes hero-type  { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-caret-move { from { left: 0; } to { left: 100%; } }
+@keyframes hero-caret-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.hero-line--lead { animation: none; }
+.hero-type-wrap { position: relative; display: inline-block; }
+.hero-type { display: inline-block; animation: hero-type 1.36s steps(17, end) 2.4s both; }
+.hero-type-wrap::after {
+  content: ""; position: absolute; top: .12em; bottom: .12em; left: 0; width: 2px;
+  margin-left: 2px; background: var(--c-primary); opacity: 0;
+  animation: hero-caret-move 1.36s steps(17, end) 2.4s both, hero-caret-blink .5s step-end 1.9s 8;
 }
-.hero-badges { animation-delay: 4.2s; }
+.hero-line:nth-child(2) { animation-delay: 3.9s; }
+.hero-line:nth-child(3) { animation-delay: 4.35s; }
+.hero-line:nth-child(4) { animation-delay: 4.8s; }
+.hero-badges, .hero-lead, .hero-actions, .hero-note, .hero-visual, .hero::after {
+  animation: hero-fade 1s ease 5.3s both;
+}
+.hero-badges { animation-delay: 5.1s; }
 
 .hero-title .accent {
   color: var(--c-primary);
@@ -630,6 +641,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .js .hero:not(.is-ready)::before,
 .js .hero:not(.is-ready)::after,
 .js .hero:not(.is-ready) .hero-line,
+.js .hero:not(.is-ready) .hero-type,
+.js .hero:not(.is-ready) .hero-type-wrap::after,
 .js .hero:not(.is-ready) .hero-badges,
 .js .hero:not(.is-ready) .hero-lead,
 .js .hero:not(.is-ready) .hero-actions,
