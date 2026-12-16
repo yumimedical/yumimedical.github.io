@@ -189,8 +189,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-bottom: 20px;
 }
 .hero-line { display: block; }
-/* 1行目は画面幅に合わせて文字を小さくし、必ず1行で表示（15文字分） */
-.hero-line--lead { white-space: nowrap; font-size: min(1em, 2.2rem, calc((100vw - 40px) / 15.8)); }
+/* 1行目は画面幅に合わせて文字を小さくし、必ず1行で表示（17文字＋端末ごとの字幅の差を見込んだ余裕） */
+.hero-line--lead { white-space: nowrap; letter-spacing: 0; font-size: min(1em, 2rem, calc((100vw - 40px) / 19.5)); }
 
 /* ---------- Hero オープニング演出 ---------- */
 @keyframes hero-veil { from { opacity: 0; } to { opacity: 1; } }
@@ -557,7 +557,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero::before {
     background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.86) 45%, rgba(245,240,250,.35) 100%);
   }
-  .hero-line--lead { font-size: 1.9rem; }
+  .hero-line--lead { font-size: 1.7rem; }
   .hero-inner {
     grid-template-columns: 1.35fr 1fr; align-items: center;
     padding: 96px 0 112px; gap: 56px;
