@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yumimedical.github.io/sitemap.xml
+Sitemap: https://hari-to-yumi.com/sitemap.xml
