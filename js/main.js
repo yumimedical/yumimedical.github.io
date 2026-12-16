@@ -5,12 +5,88 @@
   /* ---- トップ：背景写真が読み込めたら演出を開始（最大2.5秒待つ） ---- */
   const hero = document.querySelector('.hero');
   if (hero) {
-    const start = () => hero.classList.add('is-ready');
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      hero.classList.add('is-ready');
+      setTimeout(() => typeLead(hero), 2500);
+    };
     const img = new Image();
     img.onload = img.onerror = start;
     img.src = 'images/hero.jpg';
     if (img.complete) start();
     setTimeout(start, 2500);
+  }
+
+  /* ---- トップ見出し1行目：日本語入力の演出 ----
+     ローマ字を打つ → かなになる（下線） → スペースで変換（ハイライト） → Enterで確定、を繰り返す */
+  function typeLead(hero) {
+    const done = () => hero.classList.add('is-typed');
+    const wrap = hero.querySelector('.hero-type-wrap');
+    if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    setTimeout(done, 12000); // 万一の保険
+
+    const KANA = {
+      a:'あ', i:'い', u:'う', e:'え', o:'お', ka:'か', ki:'き', ku:'く', ke:'け', ko:'こ',
+      sa:'さ', si:'し', shi:'し', su:'す', se:'せ', so:'そ', za:'ざ', zi:'じ', zu:'ず', ze:'ぜ', zo:'ぞ',
+      ta:'た', ti:'ち', tu:'つ', te:'て', to:'と', da:'だ', de:'で', do:'ど',
+      na:'な', ni:'に', nu:'ぬ', ne:'ね', no:'の', ha:'は', hi:'ひ', hu:'ふ', he:'へ', ho:'ほ',
+      ma:'ま', mi:'み', mu:'む', me:'め', mo:'も', ya:'や', yu:'ゆ', yo:'よ',
+      ra:'ら', ri:'り', ru:'る', re:'れ', ro:'ろ', wa:'わ', wo:'を', '[':'「', ']':'」', '.':'。'
+    };
+    const toKana = (romaji) => {
+      let out = '', buf = '';
+      for (const ch of romaji) {
+        buf += ch;
+        for (;;) {
+          if (KANA[buf]) { out += KANA[buf]; buf = ''; break; }
+          if (buf.length >= 2 && buf[0] === buf[1] && buf[0] !== 'n') { out += 'っ'; buf = buf.slice(1); continue; }
+          if (buf[0] === 'n' && buf.length >= 2 && !'aiueoy'.includes(buf[1])) { out += 'ん'; buf = buf.slice(buf[1] === 'n' ? 2 : 1); continue; }
+          break;
+        }
+      }
+      return out + buf;
+    };
+    const PHRASES = [
+      { keys: '[dokohe', conv: '『どこへ' },
+      { keys: 'ittemo', conv: '行っても' },
+      { keys: 'kaizensinakatta.]', conv: '改善しなかった。』' }
+    ];
+
+    const ime = document.createElement('span');
+    ime.className = 'hero-ime';
+    ime.setAttribute('aria-hidden', 'true');
+    ime.innerHTML = '<span class="ime-done"></span><span class="ime-comp"></span><span class="ime-caret is-typing"><span class="ime-key">Enter ⏎</span></span>';
+    wrap.appendChild(ime);
+    const doneEl = ime.querySelector('.ime-done');
+    const comp = ime.querySelector('.ime-comp');
+    const caret = ime.querySelector('.ime-caret');
+    const key = ime.querySelector('.ime-key');
+
+    const steps = [];
+    const at = (ms, fn) => steps.push([ms, fn]);
+    let t = 0;
+    PHRASES.forEach(({ keys, conv }) => {
+      for (let i = 1; i <= keys.length; i++) {
+        const shown = toKana(keys.slice(0, i));
+        at(t, () => { comp.className = 'ime-comp'; comp.textContent = shown; });
+        t += 55 + (i % 3) * 12;
+      }
+      t += 120;
+      at(t, () => { comp.className = 'ime-conv'; comp.textContent = conv; });     // スペースで変換
+      t += 240;
+      at(t, () => { key.classList.add('is-on'); });                                // Enter を押す
+      t += 110;
+      at(t, () => { doneEl.textContent += conv; comp.textContent = ''; });        // 確定
+      t += 150;
+      at(t, () => { key.classList.remove('is-on'); });
+      t += 30;
+    });
+    at(t, () => caret.classList.remove('is-typing'));
+    t += 500;
+    at(t, () => { done(); ime.remove(); });
+    steps.forEach(([ms, fn]) => setTimeout(fn, ms));
   }
 
   /* ---- ヘッダー：スクロール時の影 ---- */

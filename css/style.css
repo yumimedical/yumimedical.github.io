@@ -220,6 +220,34 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hero-badges { animation-delay: 5.1s; }
 
+/* ---- 1行目：日本語入力（ローマ字→かな→変換→Enter確定）の演出（JS有効時） ----
+   本来の文字（.hero-type）は幅の確保と読み上げ用に透明で残し、上に演出用の .hero-ime を重ねる。
+   下の行などは .is-typed が付くまで待機し、付いたら順にフェードイン */
+.js .hero-type { animation: none; opacity: 0; }
+.js .hero-type-wrap::after { display: none; }
+.js .hero.is-typed .hero-type { opacity: 1; }
+.hero-ime { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; }
+.hero-ime .ime-comp { text-decoration: underline 1.5px; text-underline-offset: .18em; }
+.hero-ime .ime-conv { background: rgba(169, 134, 202, .28); text-decoration: underline 2.5px; text-underline-offset: .18em; }
+.hero-ime .ime-caret {
+  position: relative; display: inline-block; width: 2px; height: .9em; margin-left: 1px;
+  vertical-align: -.08em; background: var(--c-primary);
+  animation: hero-caret-blink .9s step-end infinite;
+}
+.hero-ime .ime-caret.is-typing { animation: none; }
+.hero-ime .ime-key {
+  position: absolute; left: 50%; bottom: calc(100% + .35em); transform: translateX(-50%);
+  padding: .15em .5em; border: 1px solid var(--c-primary-light); border-bottom-width: 3px; border-radius: 6px;
+  background: #fff; color: var(--c-primary); font-family: var(--ff-sans); font-size: 11px; font-weight: 700;
+  letter-spacing: .04em; line-height: 1.4; opacity: 0; transition: opacity .12s, transform .12s;
+}
+.hero-ime .ime-key.is-on { opacity: 1; transform: translateX(-50%) translateY(2px); border-bottom-width: 1px; }
+.js .hero-line:nth-child(2) { animation-delay: .25s; }
+.js .hero-line:nth-child(3) { animation-delay: .7s; }
+.js .hero-line:nth-child(4) { animation-delay: 1.15s; }
+.js .hero-badges { animation-delay: 1.45s; }
+.js .hero-lead, .js .hero-actions, .js .hero-note, .js .hero-visual, .js .hero::after { animation-delay: 1.65s; }
+
 .hero-title .accent {
   color: var(--c-primary);
   background: linear-gradient(transparent 70%, rgba(169, 134, 202, .3) 70%);
@@ -636,6 +664,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .fee-card { padding: 24px 16px; }
   .rehab-box { padding: 28px 32px; }
 }
+
+/* 1行目の入力演出が終わるまで、下の行などは待機（JSが .is-typed を付与） */
+.js .hero:not(.is-typed) .hero-line:not(.hero-line--lead),
+.js .hero:not(.is-typed) .hero-badges,
+.js .hero:not(.is-typed) .hero-lead,
+.js .hero:not(.is-typed) .hero-actions,
+.js .hero:not(.is-typed) .hero-note,
+.js .hero:not(.is-typed) .hero-visual,
+.js .hero:not(.is-typed)::after { animation-play-state: paused; }
 
 /* 背景写真の読み込みが終わるまで演出を一時停止（JSが .is-ready を付与） */
 .js .hero:not(.is-ready)::before,
