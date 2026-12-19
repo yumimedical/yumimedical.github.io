@@ -25,7 +25,7 @@
     const done = () => hero.classList.add('is-typed');
     const wrap = hero.querySelector('.hero-type-wrap');
     if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
-    setTimeout(done, 12000); // 万一の保険
+    setTimeout(done, 15000); // 万一の保険
 
     const KANA = {
       a:'あ', i:'い', u:'う', e:'え', o:'お', ka:'か', ki:'き', ku:'く', ke:'け', ko:'こ',
@@ -51,7 +51,9 @@
     const PHRASES = [
       { keys: '[dokohe', conv: '「どこへ' },
       { keys: 'ittemo', conv: '行っても' },
-      { keys: 'kaizensinakatta///.]', conv: '改善しなかった・・・。」' }
+      { keys: 'kaizensinakatta', conv: '改善しなかった' },
+      // 余韻：「・・・。」は1文字ずつ間を空けて打ち、変換せずにそのまま確定
+      { keys: '///.]', conv: '・・・。」', gaps: [700, 750, 800, 950, 500], plain: true }
     ];
 
     const ime = document.createElement('span');
@@ -67,15 +69,20 @@
     const steps = [];
     const at = (ms, fn) => steps.push([ms, fn]);
     let t = 0;
-    PHRASES.forEach(({ keys, conv }) => {
+    PHRASES.forEach(({ keys, conv, gaps, plain }) => {
       for (let i = 1; i <= keys.length; i++) {
+        if (gaps) t += gaps[i - 1];                                                // ゆっくり打つ
         const shown = toKana(keys.slice(0, i));
         at(t, () => { comp.className = 'ime-comp'; comp.textContent = shown; });
-        t += 55 + (i % 3) * 12;
+        if (!gaps) t += 55 + (i % 3) * 12;
       }
-      t += 120;
-      at(t, () => { comp.className = 'ime-conv'; comp.textContent = conv; });     // スペースで変換
-      t += 240;
+      if (plain) {
+        t += 600;                                                                  // 変換せず、間をおいて確定
+      } else {
+        t += 120;
+        at(t, () => { comp.className = 'ime-conv'; comp.textContent = conv; });   // スペースで変換
+        t += 240;
+      }
       at(t, () => { key.classList.add('is-on'); });                                // Enter を押す
       t += 110;
       at(t, () => { doneEl.textContent += conv; comp.textContent = ''; });        // 確定
@@ -84,7 +91,7 @@
       t += 30;
     });
     at(t, () => caret.classList.remove('is-typing'));
-    t += 500;
+    t += 1500;                                                                     // 確定後、カーソルの点滅で余韻を残す
     at(t, () => { done(); ime.remove(); });
     steps.forEach(([ms, fn]) => setTimeout(fn, ms));
   }
