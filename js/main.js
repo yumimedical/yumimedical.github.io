@@ -33,7 +33,7 @@
       ta:'た', ti:'ち', tu:'つ', te:'て', to:'と', da:'だ', de:'で', do:'ど',
       na:'な', ni:'に', nu:'ぬ', ne:'ね', no:'の', ha:'は', hi:'ひ', hu:'ふ', he:'へ', ho:'ほ',
       ma:'ま', mi:'み', mu:'む', me:'め', mo:'も', ya:'や', yu:'ゆ', yo:'よ',
-      ra:'ら', ri:'り', ru:'る', re:'れ', ro:'ろ', wa:'わ', wo:'を', '[':'「', ']':'」', '.':'。'
+      ra:'ら', ri:'り', ru:'る', re:'れ', ro:'ろ', wa:'わ', wo:'を', '[':'「', ']':'」', '.':'。', '/':'・'
     };
     const toKana = (romaji) => {
       let out = '', buf = '';
@@ -49,9 +49,9 @@
       return out + buf;
     };
     const PHRASES = [
-      { keys: '[dokohe', conv: '『どこへ' },
+      { keys: '[dokohe', conv: '「どこへ' },
       { keys: 'ittemo', conv: '行っても' },
-      { keys: 'kaizensinakatta.]', conv: '改善しなかった。』' }
+      { keys: 'kaizensinakatta///]', conv: '改善しなかった・・・」' }
     ];
 
     const ime = document.createElement('span');

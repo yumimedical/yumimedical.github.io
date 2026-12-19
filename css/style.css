@@ -206,11 +206,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes hero-caret-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .hero-line--lead { animation: none; }
 .hero-type-wrap { position: relative; display: inline-block; }
-.hero-type { display: inline-block; animation: hero-type 1.36s steps(17, end) 2.4s both; }
+.hero-type { display: inline-block; animation: hero-type 1.36s steps(19, end) 2.4s both; }
 .hero-type-wrap::after {
   content: ""; position: absolute; top: .12em; bottom: .12em; left: 0; width: 2px;
   margin-left: 2px; background: var(--c-primary); opacity: 0;
-  animation: hero-caret-move 1.36s steps(17, end) 2.4s both, hero-caret-blink .5s step-end 1.9s 8;
+  animation: hero-caret-move 1.36s steps(19, end) 2.4s both, hero-caret-blink .5s step-end 1.9s 8;
 }
 .hero-line:nth-child(2) { animation-delay: 3.9s; }
 .hero-line:nth-child(3) { animation-delay: 4.35s; }
