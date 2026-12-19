@@ -51,7 +51,7 @@
     const PHRASES = [
       { keys: '[dokohe', conv: '「どこへ' },
       { keys: 'ittemo', conv: '行っても' },
-      { keys: 'kaizensinakatta///]', conv: '改善しなかった・・・」' }
+      { keys: 'kaizensinakatta///.]', conv: '改善しなかった・・・。」' }
     ];
 
     const ime = document.createElement('span');
