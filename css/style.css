@@ -22,6 +22,7 @@
   --radius: 12px;
   --shadow: 0 6px 24px rgba(78, 52, 112, .08);
   --header-h: 64px;
+  --topbar-h: 0px;          /* お知らせバー表示時に .has-topbar で上書き */
   --fixed-cta-h: 64px;
 }
 
@@ -29,7 +30,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 8px);
+  scroll-padding-top: calc(var(--header-h) + var(--topbar-h) + 8px);
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -94,6 +95,38 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .site-header.is-scrolled { border-color: var(--c-line); box-shadow: 0 2px 12px rgba(0,0,0,.04); }
 
+/* ---------- お知らせバー（ヘッダー最上部） ---------- */
+.has-topbar { --topbar-h: 34px; }
+.topbar { background: var(--c-primary-dark); color: #fff; font-size: .78rem; line-height: 1; }
+.topbar-inner {
+  height: var(--topbar-h);
+  display: flex; align-items: center; gap: 10px;
+  width: min(100% - 32px, 1200px); margin-inline: auto;
+}
+.topbar-label {
+  flex-shrink: 0; padding: 4px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+}
+.topbar-news { position: relative; flex: 1; min-width: 0; height: 100%; overflow: hidden; }
+.topbar-news a {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: .8em;
+  color: #fff; text-decoration: none; white-space: nowrap;
+  opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s;
+  pointer-events: none;
+}
+.topbar-news a.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.topbar-news a:hover .topbar-title, .topbar-news a:focus-visible .topbar-title { text-decoration: underline; }
+.topbar-date { flex-shrink: 0; opacity: .75; letter-spacing: .04em; }
+.topbar-title { overflow: hidden; text-overflow: ellipsis; }
+.topbar-x {
+  flex-shrink: 0; display: flex; align-items: center; gap: 6px;
+  color: #fff; text-decoration: none; opacity: .9;
+}
+.topbar-x:hover { opacity: 1; text-decoration: underline; }
+.topbar-x .icon { width: 1.1em; height: 1.1em; }
+.topbar-x-name { display: none; }
+@media (min-width: 600px) { .topbar-x-name { display: inline; } }
+
 .header-inner {
   height: var(--header-h);
   display: flex; align-items: center; gap: 12px;
@@ -131,8 +164,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    ヘッダー直下に absolute で置き、高さを画面の高さから算出する */
 .global-nav {
   position: absolute; top: 100%; left: 0; right: 0;
-  height: calc(100vh - var(--header-h));
-  height: calc(100dvh - var(--header-h));
+  height: calc(100vh - var(--header-h) - var(--topbar-h));
+  height: calc(100dvh - var(--header-h) - var(--topbar-h));
   background: #fff;
   padding: 16px 12px calc(var(--fixed-cta-h) + env(safe-area-inset-bottom) + 16px);
   overflow-y: auto; overscroll-behavior: contain;

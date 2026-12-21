@@ -22,6 +22,44 @@
   };
   const show = () => { root.hidden = false; };
 
+  /* ---------- お知らせバー（ヘッダー最上部・文字だけ） ---------- */
+  // 最新3件を5秒ごとに切り替え。動きを減らす設定の端末では最新1件のみ。
+  const renderTopbar = (items, fmt) => {
+    const bar = document.querySelector('.topbar');
+    const news = bar && bar.querySelector('.topbar-news');
+    if (!news) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const links = items.slice(0, reduce ? 1 : 3).map((it, i) => {
+      const a = el('a');
+      a.href = it.link;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      if (i === 0) a.classList.add('is-active');
+      else a.tabIndex = -1;
+      if (it.date) a.append(el('time', 'topbar-date', fmt(it.date)));
+      a.append(el('span', 'topbar-title', it.title));
+      return a;
+    });
+    news.replaceChildren(...links);
+    bar.hidden = false;
+    document.documentElement.classList.add('has-topbar');
+    if (links.length < 2) return;
+    let cur = 0;
+    let paused = false;
+    news.addEventListener('mouseenter', () => { paused = true; });
+    news.addEventListener('mouseleave', () => { paused = false; });
+    news.addEventListener('focusin', () => { paused = true; });
+    news.addEventListener('focusout', () => { paused = false; });
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      links[cur].classList.remove('is-active');
+      links[cur].tabIndex = -1;
+      cur = (cur + 1) % links.length;
+      links[cur].classList.add('is-active');
+      links[cur].removeAttribute('tabindex');
+    }, 5000);
+  };
+
   // 何も設定されていなければ、セクションもフッターのリンクも出さない
   if (!blogUrl && !xUser) {
     if (footerLink) footerLink.parentElement.remove();
@@ -42,6 +80,7 @@
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then(({ items = [] }) => {
         if (!items.length) throw new Error('empty');
+        renderTopbar(items, fmt);
         list.replaceChildren(...items.slice(0, Number(list.dataset.limit || 5)).map((it) => {
           const li = el('li', 'topics-item');
           const a = el('a', 'topics-link');
