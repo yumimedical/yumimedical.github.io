@@ -78,8 +78,16 @@
     };
     fetch('data/blog.json', { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(({ items = [] }) => {
-        if (!items.length) throw new Error('empty');
+      .then(({ items: all = [] }) => {
+        if (!all.length) throw new Error('empty');
+        // 今月（日本時間）に投稿された記事だけを表示する
+        const ym = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit' }).format(d);
+        const thisMonth = ym(new Date());
+        const items = all.filter((it) => it.date && ym(new Date(it.date)) === thisMonth);
+        if (!items.length) {
+          list.replaceChildren(el('li', 'topics-none', '今月の投稿はまだありません。過去の記事はブログでご覧いただけます。'));
+          return;
+        }
         renderTopbar(items, fmt);
         list.replaceChildren(...items.slice(0, Number(list.dataset.limit || 5)).map((it) => {
           const li = el('li', 'topics-item');
