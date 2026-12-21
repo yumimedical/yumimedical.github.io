@@ -52,8 +52,8 @@
       { keys: '[dokohe', conv: '「どこへ' },
       { keys: 'ittemo', conv: '行っても' },
       { keys: 'kaizensinakatta', conv: '改善しなかった' },
-      // 余韻：「・・・。」は1文字ずつ間を空けて打ち、変換せずにそのまま確定
-      { keys: '///.]', conv: '・・・。」', gaps: [700, 750, 800, 950, 500], plain: true }
+      // 余韻：「・・・」は1文字ずつ間を空けて打ち、変換せずにそのまま確定
+      { keys: '///]', conv: '・・・」', gaps: [700, 750, 800, 500], plain: true }
     ];
 
     const ime = document.createElement('span');
