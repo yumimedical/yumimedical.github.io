@@ -1,0 +1,118 @@
+/* =========================================================
+   Topics（お知らせ）：ブログ最新記事 + X の最新投稿
+   - ブログ：GitHub Actions が作る data/blog.json を読み込んで表示
+   - X：公式の埋め込みタイムライン。表示できない時はボタンだけを表示
+   設定は index.html の <section id="topics"> の data-blog-url / data-x-user
+   ========================================================= */
+(() => {
+  const root = document.getElementById('topics');
+  if (!root) return;
+
+  const blogUrl = (root.dataset.blogUrl || '').trim();
+  const xUser = (root.dataset.xUser || '').trim().replace(/^@/, '');
+  const blogBox = root.querySelector('.topics-blog');
+  const xBox = root.querySelector('.topics-x');
+  const footerLink = document.querySelector('.footer-nav a[href="#topics"]');
+
+  const el = (name, cls, text) => {
+    const e = document.createElement(name);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+  const show = () => { root.hidden = false; };
+
+  // 何も設定されていなければ、セクションもフッターのリンクも出さない
+  if (!blogUrl && !xUser) {
+    if (footerLink) footerLink.parentElement.remove();
+    return;
+  }
+
+  /* ---------- ブログ ---------- */
+  if (blogUrl) {
+    root.querySelector('[data-role="blog-link"]').href = blogUrl;
+    show();
+    const list = root.querySelector('.topics-list');
+    const fmt = (iso) => {
+      const d = new Date(iso);
+      if (isNaN(d)) return '';
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    };
+    fetch('data/blog.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(({ items = [] }) => {
+        if (!items.length) throw new Error('empty');
+        list.replaceChildren(...items.slice(0, Number(list.dataset.limit || 5)).map((it) => {
+          const li = el('li', 'topics-item');
+          const a = el('a', 'topics-link');
+          a.href = it.link;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          const thumb = el('span', 'topics-thumb');
+          if (it.image) {
+            const img = el('img');
+            img.src = it.image;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.width = 160;
+            img.height = 120;
+            img.referrerPolicy = 'no-referrer'; // 画像の直リンク制限があるブログ対策
+            img.addEventListener('error', () => img.remove());
+            thumb.append(img);
+          }
+          const body = el('span', 'topics-body');
+          if (it.date) {
+            const t = el('time', 'topics-date', fmt(it.date));
+            t.dateTime = it.date;
+            body.append(t);
+          }
+          body.append(el('span', 'topics-title', it.title));
+          a.append(thumb, body);
+          li.append(a);
+          return li;
+        }));
+      })
+      .catch(() => blogBox.classList.add('is-empty'));
+  } else {
+    blogBox.remove();
+  }
+
+  /* ---------- X 埋め込みタイムライン ---------- */
+  if (!xUser) { xBox.remove(); return; }
+  show();
+  const profile = `https://x.com/${encodeURIComponent(xUser)}`;
+  root.querySelector('[data-role="x-link"]').href = profile;
+  root.querySelector('[data-role="x-label"]').textContent = `@${xUser} をXで見る`;
+  const xFeed = root.querySelector('#x-timeline');
+
+  const load = () => {
+    const a = el('a', 'twitter-timeline', `@${xUser} のポスト`);
+    a.href = `https://twitter.com/${encodeURIComponent(xUser)}?ref_src=twsrc%5Etfw`;
+    a.dataset.height = xFeed.dataset.height || '560';
+    a.dataset.chrome = 'noheader nofooter transparent';
+    a.dataset.lang = 'ja';
+    a.dataset.dnt = 'true';
+    xFeed.append(a);
+    const s = el('script');
+    s.src = 'https://platform.twitter.com/widgets.js';
+    s.async = true;
+    s.charset = 'utf-8';
+    document.body.append(s);
+    // 一定時間内に表示されなければ（X側の仕様変更・ログイン要求など）、ボタンだけの表示に切り替え
+    setTimeout(() => {
+      const f = xFeed.querySelector('iframe');
+      if (!f || f.offsetHeight < 100) xBox.classList.add('is-empty');
+    }, 8000);
+  };
+
+  // スクロールで近づいたら読み込む（ページ表示を遅くしないため）
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '400px 0px' });
+    io.observe(xBox);
+  } else {
+    load();
+  }
+})();
