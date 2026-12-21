@@ -126,7 +126,7 @@
   }
 
   /* ---------- X 埋め込みタイムライン ---------- */
-  if (!xUser) { xBox.remove(); return; }
+  if (!xUser || !xBox) { if (xBox) xBox.remove(); return; }
   show();
   const profile = `https://x.com/${encodeURIComponent(xUser)}`;
   root.querySelector('[data-role="x-link"]').href = profile;
