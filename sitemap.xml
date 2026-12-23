@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://hari-to-yumi.com/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
+  <url><loc>https://hari-to-yumi.com/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hari-to-yumi.com/shoujou/jiritsu-shinkei.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hari-to-yumi.com/shoujou/kounenki.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hari-to-yumi.com/shoujou/utsu-panic.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hari-to-yumi.com/shoujou/keisei-shinkei-kin.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hari-to-yumi.com/shoujou/futei-shuso.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hari-to-yumi.com/shoujou/trigger-point.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://hari-to-yumi.com/shoujou/who-tekiou.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
