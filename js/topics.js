@@ -83,7 +83,22 @@
         // 今月（日本時間）に投稿された記事だけを表示する
         const ym = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit' }).format(d);
         const thisMonth = ym(new Date());
-        const items = all.filter((it) => it.date && ym(new Date(it.date)) === thisMonth);
+        // 例外：「診療カレンダー」の記事は先頭に出し、題名の月（例「1月の診療カレンダー」）の月末まで表示する。
+        // 題名に月がなければ、投稿の翌月末まで表示する
+        const isCalendar = (it) => /診療.*カレンダー/.test(it.title);
+        const lastMonth = (it) => {
+          const posted = ym(new Date(it.date));
+          if (!isCalendar(it)) return posted;
+          const [y, m] = posted.split('-').map(Number);
+          const hit = it.title.normalize('NFKC').match(/(1[0-2]|[1-9])月/);
+          let ahead = hit ? (Number(hit[1]) - m + 12) % 12 : 1;
+          if (ahead > 6) ahead = 0; // 過ぎた月のカレンダー
+          const n = y * 12 + (m - 1) + ahead;
+          return `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, '0')}`;
+        };
+        const items = all
+          .filter((it) => it.date && ym(new Date(it.date)) <= thisMonth && thisMonth <= lastMonth(it))
+          .sort((a, b) => isCalendar(b) - isCalendar(a));
         if (!items.length) {
           list.replaceChildren(el('li', 'topics-none', '今月の投稿はまだありません。過去の記事はブログでご覧いただけます。'));
           return;

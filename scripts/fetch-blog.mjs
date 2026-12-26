@@ -36,7 +36,7 @@ const attr = (block, name, a) => {
 const isAtom = /<feed[\s>]/i.test(xml) && !/<rss[\s>]/i.test(xml);
 const blocks = xml.match(isAtom ? /<entry[\s>][\s\S]*?<\/entry>/gi : /<item[\s>][\s\S]*?<\/item>/gi) || [];
 
-const items = blocks.map((b) => {
+const all = blocks.map((b) => {
   const title = tag(b, 'title').replace(/<[^>]+>/g, '');
   let link = isAtom
     ? (b.match(/<link\s[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)["']/i)?.[1]
@@ -63,8 +63,11 @@ const items = blocks.map((b) => {
   return { title, link, date, image };
 })
   .filter((i) => i.title && i.link)
-  .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-  .slice(0, LIMIT);
+  .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+// 最新 LIMIT 件 ＋「診療カレンダー」の記事（新しい順に2件まで。件数からあふれても残す）
+const calendars = all.filter((i) => /診療.*カレンダー/.test(i.title)).slice(0, 2);
+const items = all.filter((i, n) => n < LIMIT || calendars.includes(i));
 
 if (!items.length) throw new Error('記事を1件も読み取れませんでした。フィードのURLを確認してください。');
 
