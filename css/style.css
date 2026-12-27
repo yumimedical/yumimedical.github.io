@@ -783,6 +783,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .breadcrumb a { color: var(--c-text-sub); }
 .page-title { font-family: var(--ff-serif); font-size: clamp(1.5rem, 6vw, 2.3rem); color: var(--c-primary-dark); margin-bottom: 16px; letter-spacing: .04em; }
 .page-lead { font-size: 1rem; margin-bottom: 16px; }
+.page-catch { font-family: var(--ff-serif); font-weight: 700; font-size: clamp(1.1rem, 4.4vw, 1.5rem); color: var(--c-primary); margin-bottom: 16px; }
+.point-list { margin: 0; border-top: 1px solid var(--c-line); }
+.point-list > div { padding: 18px 0; border-bottom: 1px solid var(--c-line); }
+.point-list dt { font-weight: 700; color: var(--c-primary-dark); margin-bottom: 4px; }
+.point-list dt span { font-weight: 500; color: var(--c-text-sub); }
+.point-list dd { margin: 0; }
 .page-area { display: flex; gap: 6px; align-items: flex-start; font-size: .82rem; color: var(--c-text-sub); margin: 0; }
 .page-area .icon { margin-top: .3em; color: var(--c-primary); }
 .page-section { padding: 48px 0; }

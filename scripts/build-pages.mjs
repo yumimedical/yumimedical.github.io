@@ -104,6 +104,42 @@ const PAGES = [
     ],
   },
   {
+    slug: 'datsu-trigger-point', short: '脱・トリガーポイント™とは',
+    title: '脱・トリガーポイント™とは｜保険と自費を見極める鍼治療',
+    ogTitle: '脱・トリガーポイント™とは｜痛みの闇から、光を考える。',
+    h1: '脱・<wbr>トリガーポイント™<wbr>とは',
+    catch: '痛みの闇から、光を考える。',
+    desc: '脱・トリガーポイント™とは、ゆみメディカル鍼灸サロン（東京都府中市）が提唱する鍼治療のスタンスです。まず症状をうかがい、健康保険（療養費）か自費かを見極めて、お一人おひとりに合わせた鍼治療をご提案します。',
+    lead: '脱・トリガーポイント™とは、ゆみメディカル鍼灸サロン（東京都府中市）が提唱する、鍼治療のスタンスです。「どこに打つか」より先に「どんな症状で、どの制度が使えそうか」から考えます。症状をうかがい、健康保険（療養費）の対象になりそうか、自費が合うかを見極めたうえで、お一人おひとりに合わせた鍼治療をご提案します。',
+    about: { '@type': 'DefinedTerm', name: '脱・トリガーポイント', description: 'ゆみメディカル鍼灸サロンが提唱する、鍼治療のスタンス。症状をうかがい、健康保険（療養費）の対象になりそうか、自費が合うかを見極めたうえで、一人ひとりに合わせた鍼治療を提案する。' },
+    noNote: true,
+    checks: null,
+    sections: [
+      ['大切にしている4つのこと', `<dl class="point-list">
+        <div><dt><span>技術の話より、</span>症状を聞くことから</dt><dd>いつから、どんなときにつらいのか。これまでの治療や服薬の状況もあわせてうかがいます。</dd></div>
+        <div><dt><span>痛む点より、</span>からだ全体の見立てから</dt><dd>問診と検査で原因を見立て、仰向け・うつ伏せの両面から全身を診ていきます。</dd></div>
+        <div><dt><span>自費のメニューより、</span>保険が使えるかの確認から</dt><dd>健康保険を使える可能性があれば、先にお伝えします。同意書の取り方もご案内します。</dd></div>
+        <div><dt><span>通う回数より、</span>今、必要かどうかから</dt><dd>鍼灸の適応外と判断した場合は、無理に施術せず、医療機関の受診をおすすめします。</dd></div>
+      </dl>`],
+      ['保険か自費かを、どう見極めるか', `<dl class="point-list">
+        <div><dt>保険診療（療養費）</dt><dd>神経痛、リウマチ、頸腕症候群、五十肩、腰痛症、頸椎捻挫後遺症など、慢性的な痛みがある場合です。医師の同意書が必要です。<br>1術 1,760円／2術 1,930円、初診料 2,300円</dd></div>
+        <div><dt>自由診療（自費）</dt><dd>痛みやしびれをともなわない不調など、保険の対象にならない場合です。理由と費用を、施術の前にご説明します。<br>鍼灸治療 4,000円、初診料 3,000円</dd></div>
+      </dl>
+      <p class="note">※保険の支給の可否は、保険者（健康保険組合など）が決定します。同意書があっても対象とならない場合があります。<br>※保険診療の料金は療養費の算定額です。症状や頻度などにより追加料金をいただく場合があります。詳しくは<a href="/#price">料金案内</a>をご覧ください。<br>※同じ症状に対して、保険診療と自由診療を同日に併用することはできません。</p>`],
+      ['ご相談から施術まで', `<ol class="insurance-steps">
+        <li><span>1</span>お電話で、症状と保険診療のご希望をお聞かせください。</li>
+        <li><span>2</span>保険の対象になりそうな場合は、同意書の用紙と依頼方法をご案内します。</li>
+        <li><span>3</span>問診・検査のうえ、見立てと施術内容、費用をご説明します。</li>
+        <li><span>4</span>施術を行います（約40〜50分）。</li>
+      </ol>`],
+      ['よくあるご質問', `<dl class="point-list">
+        <div><dt>トリガーポイントへの鍼はしないのですか？</dt><dd>必要と判断した場合は行います。手法を否定するものではなく、それだけに頼らないという考え方です。詳しくは<a href="/shoujou/trigger-point.html">トリガーポイント鍼治療</a>のページをご覧ください。</dd></div>
+        <div><dt>鍼治療に健康保険は使えますか？</dt><dd>神経痛や腰痛症などの慢性的な痛みで、医師の同意書がある場合に、療養費として対象になります。支給の可否は保険者が決定します。</dd></div>
+        <div><dt>保険か自費か、自分ではわかりません。</dt><dd>わからないままで大丈夫です。お電話で症状をうかがい、どちらが合いそうかをご案内します。</dd></div>
+      </dl>`],
+    ],
+  },
+  {
     slug: 'who-tekiou', short: 'WHOが示す鍼灸の適応疾患',
     title: 'WHOが示す鍼灸の適応疾患｜国立・府中・国分寺の鍼灸院',
     h1: 'WHO（世界保健機関）が示す<br class="sp-only">鍼灸の適応疾患',
@@ -166,6 +202,7 @@ function page(p) {
     ],
   };
   if (p.slug === 'trigger-point') ld['@graph'][0].about = { '@type': 'MedicalTherapy', name: 'トリガーポイント鍼治療' };
+  if (p.about) ld['@graph'][0].about = p.about;
   if (p.slug === 'who-tekiou') ld['@graph'][0].about = { '@type': 'MedicalTherapy', name: '鍼灸' };
 
   const checks = p.checks ? `
@@ -210,7 +247,7 @@ ${KEY.map((s) => `        <li><a href="/shoujou/${s}.html">${bySlug[s].short}</a
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="${url}">
-  <meta property="og:title" content="${esc(p.title)}｜${NAME}">
+  <meta property="og:title" content="${p.ogTitle ? esc(p.ogTitle) : `${esc(p.title)}｜${NAME}`}">
   <meta property="og:description" content="${esc(p.desc)}">
   <meta property="og:image" content="${SITE}/images/og-image.jpg">
   <meta property="og:site_name" content="${NAME}">
@@ -268,7 +305,8 @@ ${JSON.stringify(ld, null, 2)}
     <div class="container narrow">
       <nav class="breadcrumb" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li><a href="/#symptoms">対応症状</a></li><li aria-current="page">${p.short}</li></ol></nav>
       <p class="section-eyebrow">Acupuncture</p>
-      <h1 class="page-title">${p.h1}</h1>
+      <h1 class="page-title">${p.h1}</h1>${p.catch ? `
+      <p class="page-catch">${p.catch}</p>` : ''}
       <p class="page-lead">${p.lead}</p>
       <p class="page-area">${PIN_ICON}<span>西国分寺駅より徒歩圏内／${AREA}</span></p>
     </div>
@@ -278,8 +316,8 @@ ${checks}${who}${secs}
   <section class="section page-section">
     <div class="container narrow">
       <h2 class="page-h2">ほかの症状・施術について</h2>
-      ${symptomNav(p.slug)}
-      <p class="note">効果のあらわれ方には個人差があります。「必ず治る」といったお約束はいたしません。お体の状態を正直にお伝えし、納得いただいたうえで施術を始めます。</p>
+      ${symptomNav(p.slug)}${p.noNote ? '' : `
+      <p class="note">効果のあらわれ方には個人差があります。「必ず治る」といったお約束はいたしません。お体の状態を正直にお伝えし、納得いただいたうえで施術を始めます。</p>`}
     </div>
   </section>
 
